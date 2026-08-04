@@ -1,0 +1,14 @@
+# Core agent runtime
+openai-agents>=0.18.0        # OpenAI Agents SDK (brings in the `mcp` python package)
+
+# Configuration
+python-dotenv>=1.0.0
+
+# CV / document handling
+pypdf>=5.0.0                 # read PDF CVs
+python-docx>=1.1.0           # read .docx CVs, write .docx output
+
+# Web chat UI (used in the container; APPLY_UI=web)
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0    # includes websockets support
+python-multipart>=0.0.9      # CV file uploads

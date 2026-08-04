@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply Assistant</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <aside class="chat">
+    <header class="head">
+      <div class="brand">
+        <h1>Apply Assistant</h1>
+        <p id="subtitle">connecting…</p>
+      </div>
+      <div class="head-actions">
+        <label class="btn ghost" for="cv-file">Load CV</label>
+        <input type="file" id="cv-file" hidden>
+        <button class="btn ghost" id="btn-reload">Reload CV</button>
+        <button class="btn ghost" id="btn-docs">Files</button>
+        <button class="btn ghost" id="btn-new">New chat</button>
+      </div>
+    </header>
+
+    <div class="modes">
+      <button class="mode" data-mode="answers">
+        <span class="num">①</span>
+        <span class="label">Give me the answers</span>
+        <span class="sub">Read the open form, list its questions, draft answers</span>
+      </button>
+      <button class="mode" data-mode="documents">
+        <span class="num">②</span>
+        <span class="label">Generate CV &amp; cover letter</span>
+        <span class="sub">Tailor both to the posting, saved to output/</span>
+      </button>
+    </div>
+
+    <div class="switchbar">
+      <label class="switch">
+        <input type="checkbox" id="page-writes">
+        <span class="track"><span class="knob"></span></span>
+        <span>Let assistant type into the page</span>
+      </label>
+      <button class="btn ghost tiny" id="btn-panel">Hide browser</button>
+    </div>
+
+    <main class="transcript" id="transcript" aria-live="polite"></main>
+
+    <form class="composer" id="composer">
+      <textarea id="input" rows="2" placeholder="Ask anything, or pick a button above.  Enter sends, Shift+Enter for a new line."></textarea>
+      <div class="composer-actions">
+        <button class="btn primary" id="btn-send" type="submit">Send</button>
+        <button class="btn ghost" id="btn-stop" type="button" disabled>Stop</button>
+      </div>
+    </form>
+
+    <footer class="statusbar">
+      <span id="st-cv">CV: —</span>
+      <span id="st-browser">Chrome: —</span>
+      <span id="st-activity" class="right">starting…</span>
+    </footer>
+  </aside>
+
+  <section class="viewer" id="viewer">
+    <div class="viewer-head">
+      <span>Browser — this is the Chrome the assistant reads</span>
+      <button class="btn ghost tiny" id="btn-reload-vnc">Reconnect</button>
+    </div>
+    <iframe id="vnc" title="Browser" allow="clipboard-read; clipboard-write"></iframe>
+    <div class="viewer-empty" id="viewer-empty">
+      <p>The browser panel is only available in the container build.</p>
+      <p class="dim">Run <code>docker compose up</code> to get the embedded Chrome.</p>
+    </div>
+  </section>
+
+</div>
+
+<dialog id="docs-dialog">
+  <h2>Generated documents</h2>
+  <ul id="docs-list"><li class="dim">Loading…</li></ul>
+  <form method="dialog"><button class="btn ghost">Close</button></form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

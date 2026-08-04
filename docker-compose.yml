@@ -1,0 +1,49 @@
+# Apply Assistant — the whole thing in one container.
+#
+#   1. put your OPENAI_API_KEY in a .env file next to this one
+#   2. drop your CV into ./cv  (or upload it from the chat window)
+#   3. docker compose up --build
+#   4. open http://localhost:8099
+#
+# Ports are published on 127.0.0.1 only: the container runs a browser and a
+# VNC bridge with no password, so it must not be reachable from your network.
+
+services:
+  apply-assistant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: apply-assistant:latest
+    container_name: apply-assistant
+
+    environment:
+      # Read from the .env file sitting next to this compose file.
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      APPLY_MODEL: ${APPLY_MODEL:-}
+      APPLY_DISABLE_TRACING: ${APPLY_DISABLE_TRACING:-0}
+      APPLY_START_URL: ${APPLY_START_URL:-https://www.google.com}
+      SCREEN_GEOMETRY: ${SCREEN_GEOMETRY:-1600x1000x24}
+      # Passed inside as well as published, so host and container ports match —
+      # the chat page builds the browser-panel URL from the port it is told.
+      APPLY_WEB_PORT: ${APPLY_WEB_PORT:-8099}
+      APPLY_NOVNC_PORT: ${APPLY_NOVNC_PORT:-6099}
+
+    ports:
+      # Mapped 1:1 on purpose; see APPLY_NOVNC_PORT above.
+      - "127.0.0.1:${APPLY_WEB_PORT:-8099}:${APPLY_WEB_PORT:-8099}"      # chat window
+      - "127.0.0.1:${APPLY_NOVNC_PORT:-6099}:${APPLY_NOVNC_PORT:-6099}"  # browser panel
+
+    volumes:
+      - ./cv:/app/cv           # your CV goes here
+      - ./output:/app/output   # generated CVs, cover letters, answer sheets
+      - ./data:/app/data       # extracted-CV cache and chat history
+      - chrome-profile:/home/assistant/chrome-profile   # keeps you logged in
+
+    # Chrome needs more than the default 64 MB of /dev/shm or tabs crash.
+    shm_size: "1gb"
+
+    restart: unless-stopped
+    stop_grace_period: 20s
+
+volumes:
+  chrome-profile:

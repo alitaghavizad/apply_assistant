@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Ingested CV cache, chat history, Chrome profile
+data/
+# Generated CVs / cover letters / answer sheets
+output/
+# Your actual CV lives here; keep the folder, not the contents
+cv/*
+!cv/.gitkeep
+!cv/README.md
